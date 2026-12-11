@@ -8,14 +8,12 @@ export class GameManager extends Component {
 
     @property(Prefab)
     public gemPrefab:Prefab=null;
-
-    private spawnRadius:number=5;
-    private ballRadius:number=0.7;
-
     @property
     public GemCount:number=10;
     @property(Prefab)
     public startBall:Prefab=null;
+    @property(Prefab)
+    public CyclePlane:Prefab=null;
     @property(CameraFollow)
     public cameraFollow:CameraFollow=null;
     @property(Node)
@@ -24,12 +22,29 @@ export class GameManager extends Component {
     resultlabel:Label=null;
 
     private Ball:Node=null;
+    private Plane:Node=null;
     public remainingGem:number=0;
     static instance: GameManager=null;
     private gameOver:boolean=false;
-    private didWin:boolean=true; 
+    private didWin:boolean=true;
+    private spawnRadius:number=0;
+    private ballRadius:number=0;
 
     protected onLoad(): void {
+        this.Ball=instantiate(this.startBall);
+        this.Ball.setParent(this.node);
+        this.Ball.setPosition(0,1,0);
+        this.Ball.setScale(0.7,0.7,0.7);
+        this.ballRadius=this.Ball.scale.x;
+
+        this.Plane=instantiate(this.CyclePlane);
+        this.Plane.setParent(this.node);
+        this.Plane.setPosition(0,-0.2,0);
+        this.spawnRadius=(Math.random()*5)+5;
+        this.Plane.setScale(this.spawnRadius*2,0.2,this.spawnRadius*2);
+
+        this.cameraFollow.target=this.Ball;
+
         GameManager.instance=this;
     }
     onGameDestroyed() {
@@ -42,11 +57,6 @@ export class GameManager extends Component {
         director.loadScene('scene');
     }
     start() {
-        this.Ball=instantiate(this.startBall);
-        this.Ball.setParent(this.node);
-        this.Ball.setPosition(0,1,0);
-        this.cameraFollow.target=this.Ball;
-
         const arr:{x:number,z:number}[]=[];
         let lim:number=10;
         while(this.remainingGem<this.GemCount){
