@@ -20,6 +20,12 @@ export class GameManager extends Component {
     resultPanel:Node=null;
     @property(Label)
     resultlabel:Label=null;
+    @property(Label)
+    scoreLabel:Label=null;
+    @property(Label)
+    timeLabel:Label=null;
+    @property
+    timeLimit:number=120;
 
     private Ball:Node=null;
     private Plane:Node=null;
@@ -29,6 +35,8 @@ export class GameManager extends Component {
     private didWin:boolean=true;
     private spawnRadius:number=0;
     private ballRadius:number=0;
+    private timeLeft:number=0;
+    private score:number=0;
 
     protected onLoad(): void {
         this.Ball=instantiate(this.startBall);
@@ -44,11 +52,13 @@ export class GameManager extends Component {
         this.Plane.setScale(this.spawnRadius*2,0.2,this.spawnRadius*2);
 
         this.cameraFollow.target=this.Ball;
-
+        
         GameManager.instance=this;
     }
     onGameDestroyed() {
         this.remainingGem-=1;
+        this.score+=10;
+        this.scoreLabel.string=`Score: ${this.score}`;
         if(this.remainingGem===0){
             this.endGame();
         }
@@ -82,9 +92,15 @@ export class GameManager extends Component {
             gem.setPosition(new Vec3(x,0.15,z));
             this.remainingGem++;
         }
+        this.timeLeft=this.timeLimit;
+        this.score=0;
+        this.scoreLabel.string=`Score: ${this.score}`;
+        this.timeLabel.string=`Time: ${Math.ceil(this.timeLeft)}`;
     }
     endGame() {
         this.gameOver=true;
+        this.timeLeft=0;
+        this.timeLabel.string=`Time: ${Math.ceil(this.timeLeft)}`;
         console.log((this.didWin===true ? '游戏胜利' : '游戏失败'));
         this.resultlabel.string=(this.didWin===true ? '游戏胜利' : '游戏失败');
         this.resultPanel.active=true;
@@ -94,7 +110,9 @@ export class GameManager extends Component {
     update(deltaTime: number) {
         if(this.gameOver)
             return ;
-        if(this.Ball.worldPosition.y<-5){
+        this.timeLeft-=deltaTime;
+        this.timeLabel.string=`Time: ${Math.ceil(this.timeLeft)}`;
+        if(this.Ball.worldPosition.y<-5 || this.timeLeft<=0){
             this.didWin=false;
             this.endGame();
         }
