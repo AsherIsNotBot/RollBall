@@ -1,4 +1,4 @@
-import { _decorator, BoxCollider, Collider, Component, ICollisionEvent, MeshCollider, MeshRenderer, Node, primitives, RigidBody, utils } from 'cc';
+import { _decorator, BoxCollider, Collider, Component, ICollisionEvent, MeshCollider, MeshRenderer, Node, primitives, RigidBody, tween, utils, Vec3 } from 'cc';
 import { GameManager } from './GameManager';
 const { ccclass, property } = _decorator;
 
@@ -9,6 +9,7 @@ export class GemController extends Component {
     public rotateSpeed:number=90;
     
     private angle:number=0;
+    private dead:boolean=false;
 
     start() {
         const geo=primitives.cone(0.5,1,{radialSegments:4});
@@ -24,8 +25,21 @@ export class GemController extends Component {
     }
     onHit(event:ICollisionEvent) {
         if(event.otherCollider.node.name === 'Ball'){
-            GameManager.instance.onGameDestroyed();
-            this.node.destroy();
+            if(this.dead)
+                return ;
+            this.dead=true;
+            this.getComponent(Collider).enabled=false;
+            const p=new Vec3();
+            event.contacts[0].getWorldPointOnA(p);
+            GameManager.instance.onGameDestroyed(p);
+            tween(this.node)
+            .to(0.06,{scale:new Vec3(0.5,0.5,0.5)})
+            .to(0.10,{scale:new Vec3(0,0,0)})
+            .call(()=>{
+                this.node.destroy();
+            })
+            .start();
+            
         }
     }
     update(deltaTime: number) {

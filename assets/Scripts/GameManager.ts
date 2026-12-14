@@ -1,4 +1,4 @@
-import { _decorator, Component, instantiate, Label, Node, Prefab, Vec3, director, Scene  } from 'cc';
+import { _decorator, Component, instantiate, Label, Node, Prefab, Vec3, director, Scene, tween, Camera, UIOpacity, RigidBody  } from 'cc';
 import { BallController } from './BallController';
 import { CameraFollow } from './CameraFollow';
 const { ccclass, property } = _decorator;
@@ -25,7 +25,13 @@ export class GameManager extends Component {
     @property(Label)
     timeLabel:Label=null;
     @property
-    timeLimit:number=120;
+    timeLimit:number=60;
+    @property(Prefab)
+    popupPrefab:Prefab=null;
+    @property(Node)
+    canvas:Node=null;
+    @property(Camera)
+    mainCamera:Camera=null;
 
     private Ball:Node=null;
     private Plane:Node=null;
@@ -55,7 +61,32 @@ export class GameManager extends Component {
         
         GameManager.instance=this;
     }
-    onGameDestroyed() {
+
+    spawnPopup(pos:Vec3) {
+        const popup=instantiate(this.popupPrefab);
+        popup.setParent(this.canvas);
+        const above=new Vec3();
+        Vec3.add(above,pos,new Vec3(0,1,0));
+        const uiPos=new Vec3();
+        this.mainCamera.convertToUINode(above,this.canvas,uiPos);
+        popup.setPosition(uiPos);
+        const end=new Vec3(uiPos.x,uiPos.y+5,uiPos.z);
+        tween(popup)
+        .to(0.8,{position:end},{easing:'quadOut'})
+        .call(()=>{popup.destroy();})
+        .start();
+        tween(popup.getComponent(UIOpacity))
+        .to(0.8,{opacity:0})
+        .start();
+    }
+
+    onGameDestroyed(pos:Vec3) {
+        const speed=this.Ball.getComponent(BallController).lastVel.length();
+        console.log(speed);
+        let amount=speed*0.06;
+        amount=Math.max(0.05,Math.min(amount,0.3));
+        this.cameraFollow.shakeCamera(amount);
+        this.spawnPopup(pos);
         this.remainingGem-=1;
         this.score+=10;
         this.scoreLabel.string=`Score: ${this.score}`;
@@ -63,9 +94,11 @@ export class GameManager extends Component {
             this.endGame();
         }
     }
+
     restart(){
         director.loadScene('scene');
     }
+
     start() {
         const arr:{x:number,z:number}[]=[];
         let lim:number=10;
@@ -97,16 +130,19 @@ export class GameManager extends Component {
         this.scoreLabel.string=`Score: ${this.score}`;
         this.timeLabel.string=`Time: ${Math.ceil(this.timeLeft)}`;
     }
+
     endGame() {
         this.gameOver=true;
         this.timeLeft=0;
         this.timeLabel.string=`Time: ${Math.ceil(this.timeLeft)}`;
-        console.log((this.didWin===true ? '游戏胜利' : '游戏失败'));
-        this.resultlabel.string=(this.didWin===true ? '游戏胜利' : '游戏失败');
+        console.log((this.didWin===true ? '游戏胜利！' : '游戏失败'));
+        this.resultlabel.string=(this.didWin===true ? '游戏胜利！' : '游戏失败');
         this.resultPanel.active=true;
-        this.cameraFollow.enabled=false;
+        // this.cameraFollow.enabled=false;
+        this.cameraFollow.stopFollow();
         this.Ball.getComponent(BallController).enabled=false;
     }
+
     update(deltaTime: number) {
         if(this.gameOver)
             return ;

@@ -7,6 +7,7 @@ export class BallController extends Component {
     @property
     public moveForce:number=3;
 
+    public lastVel:Vec3=new Vec3();
     private rb:RigidBody=null;
     private wDown:boolean=false;
     private sDown:boolean=false;
@@ -44,6 +45,7 @@ export class BallController extends Component {
         input.off(Input.EventType.KEY_UP,this.onKeyUp,this)
     }
     update(deltaTime: number) {
+        this.rb.getLinearVelocity(this.lastVel);
         const dir=new Vec3(0,0,0);
         if(this.wDown)
             dir.z-=1;
