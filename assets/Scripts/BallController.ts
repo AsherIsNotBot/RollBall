@@ -5,14 +5,20 @@ const { ccclass, property } = _decorator;
 export class BallController extends Component {
 
     @property
-    public moveForce:number=3;
+    public maxForce:number=5;
+    @property
+    public minForce:number=2;
+    @property
+    public chargeTime:number=1;
 
+    private chargeTimer:number=0;
     public lastVel:Vec3=new Vec3();
     private rb:RigidBody=null;
     private wDown:boolean=false;
     private sDown:boolean=false;
     private aDown:boolean=false;
     private dDown:boolean=false;
+
     start() {
         this.rb=this.getComponent(RigidBody)
         input.on(Input.EventType.KEY_DOWN,this.onKeyDown,this)
@@ -56,11 +62,16 @@ export class BallController extends Component {
         if(this.dDown)
             dir.x+=1;
         if(dir.lengthSqr()>0){
+            this.chargeTimer+=deltaTime;
+            const t=Math.min(this.chargeTimer/this.chargeTime,1);
+            const force=this.minForce+(this.maxForce-this.minForce)*Math.sqrt(t);
+            // console.log(this.chargeTimer.toFixed(2),t.toFixed(2));
+            // console.log(force);
             dir.normalize();
-            dir.multiplyScalar(this.moveForce);
+            dir.multiplyScalar(force);
             this.rb.applyForce(dir);
         }
+        else
+            this.chargeTimer=0;
     }
 }
-
-

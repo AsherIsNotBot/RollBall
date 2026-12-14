@@ -47,5 +47,3 @@ export class GemController extends Component {
         this.node.setRotationFromEuler(0,this.angle,0);
     }
 }
-
-

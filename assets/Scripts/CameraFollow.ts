@@ -47,5 +47,3 @@ export class CameraFollow extends Component {
     }
 
 }
-
-
