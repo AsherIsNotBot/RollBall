@@ -5,12 +5,13 @@ const { ccclass, property } = _decorator;
 export class BallController extends Component {
 
     @property
-    public maxForce:number=5;
+    public maxForce:number=7;
     @property
     public minForce:number=2;
     @property
     public chargeTime:number=1;
 
+    public currentForce:number=0;
     private chargeTimer:number=0;
     public lastVel:Vec3=new Vec3();
     private rb:RigidBody=null;
@@ -65,13 +66,16 @@ export class BallController extends Component {
             this.chargeTimer+=deltaTime;
             const t=Math.min(this.chargeTimer/this.chargeTime,1);
             const force=this.minForce+(this.maxForce-this.minForce)*Math.sqrt(t);
+            this.currentForce=force;
             // console.log(this.chargeTimer.toFixed(2),t.toFixed(2));
             // console.log(force);
             dir.normalize();
             dir.multiplyScalar(force);
             this.rb.applyForce(dir);
         }
-        else
+        else{
             this.chargeTimer=0;
+            this.currentForce=0;
+        }
     }
 }

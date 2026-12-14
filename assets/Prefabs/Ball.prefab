@@ -202,7 +202,9 @@
     "__prefab": {
       "__id__": 10
     },
-    "moveForce": 3,
+    "maxForce": 7,
+    "minForce": 2,
+    "chargeTime": 1,
     "_id": ""
   },
   {

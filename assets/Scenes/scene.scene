@@ -226,7 +226,7 @@
     "__prefab": null,
     "_projection": 1,
     "_priority": 0,
-    "_fov": 55,
+    "_fov": 50,
     "_fovAxis": 0,
     "_orthoHeight": 10,
     "_near": 0.3,
@@ -277,6 +277,8 @@
       "z": 4
     },
     "followspeed": 3,
+    "zoomSpeed": 7,
+    "maxFov": 60,
     "_id": "d4of92n8VO0I0K2irRdkWg"
   },
   {

@@ -82,8 +82,8 @@ export class GameManager extends Component {
 
     onGameDestroyed(pos:Vec3) {
         const speed=this.Ball.getComponent(BallController).lastVel.length();
-        // console.log(speed);
-        let amount=speed*0.08;
+        console.log(speed);
+        let amount=speed*0.06;
         amount=Math.max(0.05,Math.min(amount,0.4));
         this.cameraFollow.shakeCamera(amount);
         this.spawnPopup(pos);
