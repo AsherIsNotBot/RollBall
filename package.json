@@ -1,7 +1,25 @@
 {
-  "name": "RollBall",
+  "name": "rollball",
   "uuid": "aa0b5451-f621-4051-a763-1e684b7931d7",
   "creator": {
     "version": "3.8.8"
-  }
+  },
+  "version": "1.0.0",
+  "description": "一个用 **Cocos Creator 3.8.8** 制作的 3D 小球滚球小游戏（最小功能 Demo）。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AsherIsNotBot/RollBall.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AsherIsNotBot/RollBall/issues"
+  },
+  "homepage": "https://github.com/AsherIsNotBot/RollBall#readme"
 }

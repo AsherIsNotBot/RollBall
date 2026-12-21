@@ -13,7 +13,7 @@ export class CameraFollow extends Component {
     @property
     zoomSpeed:number=7;
     @property
-    maxFov:number=55;
+    public maxFov:number=70;
 
     private cam:Camera=null;
     private baseFov:number=0;
@@ -46,6 +46,10 @@ export class CameraFollow extends Component {
 
     stopFollow(){
         this.frozen=true;
+    }
+
+    resumeFollow(){
+        this.frozen=false;
     }
 
     shakeCamera(amount:number){

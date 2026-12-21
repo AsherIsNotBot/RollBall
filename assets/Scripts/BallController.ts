@@ -1,4 +1,5 @@
 import { _decorator, Component, EventKeyboard, Input, input, KeyCode, RigidBody, Vec3 } from 'cc';
+import { net } from './NetClient';
 const { ccclass, property } = _decorator;
 
 @ccclass('BallController')
@@ -11,6 +12,10 @@ export class BallController extends Component {
     @property
     public chargeTime:number=1;
 
+    public playerId: number = 0; // 1=红球(房主) 2=蓝球(客机)
+    public keysFromNet: boolean = false;
+    public reportInput: boolean = false;
+    public canPush: boolean = true;
     public currentForce:number=0;
     private chargeTimer:number=0;
     public lastVel:Vec3=new Vec3();
@@ -26,6 +31,8 @@ export class BallController extends Component {
         input.on(Input.EventType.KEY_UP,this.onKeyUp,this)
     }
     keyTouch(event:EventKeyboard,flag:boolean){
+        if(this.keysFromNet)
+            return ;
         if(event.keyCode === KeyCode.KEY_W){
             this.wDown=flag;
         }
@@ -38,6 +45,14 @@ export class BallController extends Component {
         if(event.keyCode === KeyCode.KEY_D){
             this.dDown=flag;
         }
+        if(this.reportInput)
+            net.send('input',{w:this.wDown , s:this.sDown, a:this.aDown, d:this.dDown});
+    }
+    public setKeys(keys: {w:boolean, s:boolean, a:boolean, d:boolean}) {
+        this.wDown=keys.w;
+        this.sDown=keys.s;
+        this.aDown=keys.a;
+        this.dDown=keys.d;
     }
     onKeyUp(event:EventKeyboard) {
         // console.log(event.keyCode+'up');
@@ -52,7 +67,8 @@ export class BallController extends Component {
         input.off(Input.EventType.KEY_UP,this.onKeyUp,this)
     }
     update(deltaTime: number) {
-        this.rb.getLinearVelocity(this.lastVel);
+        if(this.canPush)
+            this.rb.getLinearVelocity(this.lastVel);
         const dir=new Vec3(0,0,0);
         if(this.wDown)
             dir.z-=1;
@@ -71,7 +87,9 @@ export class BallController extends Component {
             // console.log(force);
             dir.normalize();
             dir.multiplyScalar(force);
-            this.rb.applyForce(dir);
+            // this.rb.applyForce(dir);
+            if(this.canPush)
+                this.rb.applyForce(dir);
         }
         else{
             this.chargeTimer=0;

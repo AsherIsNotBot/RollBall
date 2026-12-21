@@ -35,7 +35,7 @@
     "_active": true,
     "_components": [],
     "_prefab": {
-      "__id__": 39
+      "__id__": 40
     },
     "_lpos": {
       "__type__": "cc.Vec3",
@@ -66,7 +66,7 @@
     },
     "autoReleaseAssets": false,
     "_globals": {
-      "__id__": 40
+      "__id__": 41
     },
     "_id": "1ee1dfa5-230a-43e4-9ac1-856380c0d6f5"
   },
@@ -226,7 +226,7 @@
     "__prefab": null,
     "_projection": 1,
     "_priority": 0,
-    "_fov": 50,
+    "_fov": 40,
     "_fovAxis": 0,
     "_orthoHeight": 10,
     "_near": 0.3,
@@ -240,7 +240,7 @@
     },
     "_depth": 1,
     "_stencil": 0,
-    "_clearFlags": 7,
+    "_clearFlags": 14,
     "_rect": {
       "__type__": "cc.Rect",
       "x": 0,
@@ -278,7 +278,7 @@
     },
     "followspeed": 3,
     "zoomSpeed": 7,
-    "maxFov": 60,
+    "maxFov": 55,
     "_id": "d4of92n8VO0I0K2irRdkWg"
   },
   {
@@ -435,6 +435,9 @@
     "_components": [
       {
         "__id__": 13
+      },
+      {
+        "__id__": 39
       }
     ],
     "_prefab": null,
@@ -746,7 +749,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -500,
+      "x": -400,
       "y": 300,
       "z": 0
     },
@@ -1538,6 +1541,19 @@
     "_id": "96GsUO8mlN0aXqgOmfvAxZ"
   },
   {
+    "__type__": "2fe28KPa3RNm7g+0becSlpp",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 12
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "serverUrl": "ws://192.168.8.113:8080",
+    "_id": "4a7p/UHOBDxaX4dUlIQydp"
+  },
+  {
     "__type__": "cc.PrefabInfo",
     "root": null,
     "asset": null,
@@ -1548,28 +1564,28 @@
   {
     "__type__": "cc.SceneGlobals",
     "ambient": {
-      "__id__": 41
-    },
-    "shadows": {
       "__id__": 42
     },
-    "_skybox": {
+    "shadows": {
       "__id__": 43
     },
-    "fog": {
+    "_skybox": {
       "__id__": 44
     },
-    "octree": {
+    "fog": {
       "__id__": 45
     },
-    "skin": {
+    "octree": {
       "__id__": 46
     },
-    "lightProbeInfo": {
+    "skin": {
       "__id__": 47
     },
-    "postSettings": {
+    "lightProbeInfo": {
       "__id__": 48
+    },
+    "postSettings": {
+      "__id__": 49
     },
     "bakedWithStationaryMainLight": false,
     "bakedWithHighpLightmap": false
@@ -1578,40 +1594,40 @@
     "__type__": "cc.AmbientInfo",
     "_skyColorHDR": {
       "__type__": "cc.Vec4",
-      "x": 0.10588235294117647,
-      "y": 0.1411764705882353,
-      "z": 0.18823529411764706,
+      "x": 0.632814,
+      "y": 0.797532,
+      "z": 1.072589,
       "w": 0.13020828125
     },
     "_skyColor": {
       "__type__": "cc.Vec4",
-      "x": 0.10588235294117647,
-      "y": 0.1411764705882353,
-      "z": 0.18823529411764706,
+      "x": 0.632814,
+      "y": 0.797532,
+      "z": 1.072589,
       "w": 0.13020828125
     },
     "_skyIllumHDR": 5000,
     "_skyIllum": 5000,
     "_groundAlbedoHDR": {
       "__type__": "cc.Vec4",
-      "x": 0.027450980392156862,
-      "y": 0.03529411764705882,
-      "z": 0.050980392156862744,
-      "w": 1
+      "x": 0.658847,
+      "y": 0.819362,
+      "z": 1.088606,
+      "w": 0
     },
     "_groundAlbedo": {
       "__type__": "cc.Vec4",
-      "x": 0.027450980392156862,
-      "y": 0.03529411764705882,
-      "z": 0.050980392156862744,
-      "w": 1
+      "x": 0.658847,
+      "y": 0.819362,
+      "z": 1.088606,
+      "w": 0
     },
     "_skyColorLDR": {
       "__type__": "cc.Vec4",
       "x": 0.452588,
       "y": 0.607642,
       "z": 0.755699,
-      "w": 0
+      "w": 0.8
     },
     "_skyIllumLDR": 0.8,
     "_groundAlbedoLDR": {
@@ -1650,22 +1666,25 @@
   },
   {
     "__type__": "cc.SkyboxInfo",
-    "_envLightingType": 1,
+    "_envLightingType": 2,
     "_envmapHDR": {
-      "__uuid__": "d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0",
+      "__uuid__": "8c1936a0-d02d-47ab-a25a-7cdb4dd70adc@b47c0",
       "__expectedType__": "cc.TextureCube"
     },
     "_envmap": {
-      "__uuid__": "d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0",
+      "__uuid__": "8c1936a0-d02d-47ab-a25a-7cdb4dd70adc@b47c0",
       "__expectedType__": "cc.TextureCube"
     },
     "_envmapLDR": {
-      "__uuid__": "6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0",
+      "__uuid__": "8c1936a0-d02d-47ab-a25a-7cdb4dd70adc@b47c0",
       "__expectedType__": "cc.TextureCube"
     },
-    "_diffuseMapHDR": null,
+    "_diffuseMapHDR": {
+      "__uuid__": "1f601e5c-3265-49fd-b1e3-6c6fef4517f8@b47c0",
+      "__expectedType__": "cc.TextureCube"
+    },
     "_diffuseMapLDR": null,
-    "_enabled": false,
+    "_enabled": true,
     "_useHDR": true,
     "_editableMaterial": null,
     "_reflectionHDR": null,
@@ -1682,7 +1701,7 @@
       "b": 200,
       "a": 255
     },
-    "_enabled": true,
+    "_enabled": false,
     "_fogDensity": 0.3,
     "_fogStart": 16,
     "_fogEnd": 45,
