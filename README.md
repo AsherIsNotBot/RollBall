@@ -1,6 +1,6 @@
 # RollBall
 
-一个用 **Cocos Creator 3.8.8** 制作的 3D 滚球小游戏 —— 从单机 Demo 扩展成了**双人联机抢宝石对战**：两台机器各开一个浏览器，通过自建的 WebSocket 房间服务器联机，在同一个圆盘上抢同一批宝石比分。
+一个用 **Cocos Creator 3.8.8** 制作的 3D 滚球小游戏 —— 从单机 Demo 扩展成了**双人联机抢宝石对战**：两台机器各开一个浏览器，通过自建的 WebSocket 房间服务器联机，在同一个圆盘上抢同一批宝石比分。（单机演示网址：https://asherisnotbot.github.io/RollBall/）
 
 ## 玩法
 
